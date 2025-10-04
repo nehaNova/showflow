@@ -15,7 +15,8 @@
         android:layout_width="289dp"
         android:layout_height="129dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="130dp"
+        android:contentDescription="TODO"
         android:src="@drawable/loginlogo" />
 
     <TextView
