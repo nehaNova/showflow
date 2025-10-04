@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ShowFlow</string>
+    <string name="tagline_text">Your ultimate guide to live events,\nshows &amp; easy booking.</string>
+    <string name="get_started_button_text">Get Started\n</string>
+</resources>
