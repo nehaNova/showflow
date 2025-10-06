@@ -25,7 +25,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
-    // Called when the database is created for the first time.
     @Override
     public void onCreate(SQLiteDatabase db) {
         String CREATE_USERS_TABLE = "CREATE TABLE " + TABLE_USERS +
@@ -38,17 +37,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(CREATE_USERS_TABLE);
     }
 
-    // Called when the database needs to be upgraded.
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion != newVersion) {
-            // Simplest implementation is to drop all old tables and recreate them
             db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
             onCreate(db);
         }
     }
-
-    // --- User Management Methods ---
 
     /**
      * Insert a new user into the database.
@@ -58,16 +53,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put(KEY_USER_NAME, username);
         values.put(KEY_USER_EMAIL, email);
-        values.put(KEY_USER_PASSWORD, password); // Note: In a real app, hash the password!
+        values.put(KEY_USER_PASSWORD, password);
 
-        // Inserting Row
         long result = db.insert(TABLE_USERS, null, values);
-        db.close(); // Closing database connection
-        return result != -1; // returns true if insert is successful
+        db.close();
+        return result != -1;
     }
 
     /**
-     * Check if a user exists with the given email or username.
+     * Check if a user exists with the given email or username (for registration).
      */
     public boolean checkUser(String email, String username) {
         SQLiteDatabase db = this.getReadableDatabase();
@@ -75,14 +69,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String selection = KEY_USER_EMAIL + " = ?" + " OR " + KEY_USER_NAME + " = ?";
         String[] selectionArgs = {email, username};
 
-        Cursor cursor = db.query(TABLE_USERS,
-                columns,
-                selection,
-                selectionArgs,
-                null,
-                null,
-                null);
+        Cursor cursor = db.query(TABLE_USERS, columns, selection, selectionArgs, null, null, null);
+        int cursorCount = cursor.getCount();
+        cursor.close();
+        db.close();
 
+        return cursorCount > 0;
+    }
+
+    /**
+     * Check if a user exists with the given email and password (for login).
+     */
+    public boolean checkUser(String email, String password, boolean isLogin) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        String[] columns = {KEY_USER_ID};
+        String selection = KEY_USER_EMAIL + " = ?" + " AND " + KEY_USER_PASSWORD + " = ?";
+        String[] selectionArgs = {email, password};
+
+        Cursor cursor = db.query(TABLE_USERS, columns, selection, selectionArgs, null, null, null);
         int cursorCount = cursor.getCount();
         cursor.close();
         db.close();

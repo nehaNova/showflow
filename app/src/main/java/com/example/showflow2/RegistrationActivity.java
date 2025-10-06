@@ -111,8 +111,7 @@ public class RegistrationActivity extends AppCompatActivity {
 
     private void showCustomToast(String message) {
         LayoutInflater inflater = getLayoutInflater();
-        // ** THE FIX IS HERE: **
-        // Pass null as the root view group. The toast is its own window and doesn't need a parent from the activity.
+        // The corrected line: Pass null as the root view group.
         View layout = inflater.inflate(R.layout.custom_toast, null);
 
         TextView text = layout.findViewById(R.id.custom_toast_text);
