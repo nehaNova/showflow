@@ -23,7 +23,7 @@ public class RegistrationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registration);
 
-        databaseHelper = new DatabaseHelper(this);
+        databaseHelper = DatabaseHelper.getInstance(this);
 
         usernameEditText = findViewById(R.id.username_edit_text);
         emailEditText = findViewById(R.id.email_edit_text);
@@ -84,6 +84,30 @@ public class RegistrationActivity extends AppCompatActivity {
             return;
         }
 
+        if (!password.matches(".*[A-Z].*")) {
+            passwordEditText.setError("Password must contain at least one uppercase letter");
+            passwordEditText.requestFocus();
+            return;
+        }
+
+        if (!password.matches(".*[a-z].*")) {
+            passwordEditText.setError("Password must contain at least one lowercase letter");
+            passwordEditText.requestFocus();
+            return;
+        }
+
+        if (!password.matches(".*[0-9].*")) {
+            passwordEditText.setError("Password must contain at least one digit");
+            passwordEditText.requestFocus();
+            return;
+        }
+
+        if (!password.matches(".*[@#$%^&+=!].*")) {
+            passwordEditText.setError("Password must contain at least one special character (@#$%^&+=!)");
+            passwordEditText.requestFocus();
+            return;
+        }
+
         if (!password.equals(confirmPassword)) {
             confirmPasswordEditText.setError("Passwords do not match");
             confirmPasswordEditText.requestFocus();
@@ -111,7 +135,6 @@ public class RegistrationActivity extends AppCompatActivity {
 
     private void showCustomToast(String message) {
         LayoutInflater inflater = getLayoutInflater();
-        // The corrected line: Pass null as the root view group.
         View layout = inflater.inflate(R.layout.custom_toast, null);
 
         TextView text = layout.findViewById(R.id.custom_toast_text);

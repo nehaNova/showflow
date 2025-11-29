@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:fillViewport="true"
+    tools:context=".SeatSelectionActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/movie_title_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Select Seats"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_calendar"
+                android:drawablePadding="8dp"
+                android:text="Select Date"
+                android:textColor="@android:color/white"
+                android:textSize="18sp" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/date_selection_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:id="@+id/date_10_sep"
+                        android:layout_width="90dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/unselected_background"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="Sat" android:textColor="@android:color/white" android:textSize="14sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="10 Sep" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/date_11_sep"
+                        android:layout_width="90dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/unselected_background"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="Sun" android:textColor="@android:color/white" android:textSize="14sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="11 Sep" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/date_12_sep"
+                        android:layout_width="90dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/unselected_background"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="Mon" android:textColor="@android:color/white" android:textSize="14sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="12 Sep" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/date_13_sep"
+                        android:layout_width="90dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/unselected_background"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="Tue" android:textColor="@android:color/white" android:textSize="14sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="13 Sep" android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_time"
+                android:drawablePadding="8dp"
+                android:text="Select Time"
+                android:textColor="@android:color/white"
+                android:textSize="18sp" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/time_selection_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView android:id="@+id/time_10_00_am" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/unselected_background" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="10:00 AM" android:textColor="@android:color/white" android:textSize="16sp" />
+                    <TextView android:id="@+id/time_11_30_am" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/unselected_background" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="11:30 AM" android:textColor="@android:color/white" android:textSize="16sp" />
+                    <TextView android:id="@+id/time_02_00_pm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/unselected_background" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="02:00 PM" android:textColor="@android:color/white" android:textSize="16sp" />
+                    <TextView android:id="@+id/time_05_00_pm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/unselected_background" android:paddingHorizontal="16dp" android:paddingVertical="8dp" android:text="05:00 PM" android:textColor="@android:color/white" android:textSize="16sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_location"
+                android:drawablePadding="8dp"
+                android:text="Select Location"
+                android:textColor="@android:color/white"
+                android:textSize="18sp" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/location_selection_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_screen"
+                android:drawablePadding="8dp"
+                android:text="Select Screen"
+                android:textColor="@android:color/white" android:textSize="18sp" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/screen_selection_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Screen"
+            android:textColor="@android:color/white"
+            android:textSize="18sp" />
+
+        <GridLayout
+            android:id="@+id/seat_grid_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:columnCount="10"
+            android:alignmentMode="alignMargins"
+            android:rowOrderPreserved="true">
+            <TextView android:id="@+id/seat_A1" style="@style/SeatText" android:text="A1" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A2" style="@style/SeatText" android:text="A2" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A3" style="@style/SeatText" android:text="A3" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A4" style="@style/SeatText" android:text="A4" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A5" style="@style/SeatText" android:text="A5" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A6" style="@style/SeatText" android:text="A6" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A7" style="@style/SeatText" android:text="A7" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A8" style="@style/SeatText" android:text="A8" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A9" style="@style/SeatText" android:text="A9" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_A10" style="@style/SeatText" android:text="A10" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B1" style="@style/SeatText" android:text="B1" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B2" style="@style/SeatText" android:text="B2" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B3" style="@style/SeatText" android:text="B3" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B4" style="@style/SeatText" android:text="B4" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B5" style="@style/SeatText" android:text="B5" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B6" style="@style/SeatText" android:text="B6" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B7" style="@style/SeatText" android:text="B7" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B8" style="@style/SeatText" android:text="B8" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B9" style="@style/SeatText" android:text="B9" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_B10" style="@style/SeatText" android:text="B10" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C1" style="@style/SeatText" android:text="C1" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C2" style="@style/SeatText" android:text="C2" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C3" style="@style/SeatText" android:text="C3" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C4" style="@style/SeatText" android:text="C4" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C5" style="@style/SeatText" android:text="C5" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C6" style="@style/SeatText" android:text="C6" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C7" style="@style/SeatText" android:text="C7" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C8" style="@style/SeatText" android:text="C8" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C9" style="@style/SeatText" android:text="C9" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_C10" style="@style/SeatText" android:text="C10" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D1" style="@style/SeatText" android:text="D1" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D2" style="@style/SeatText" android:text="D2" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D3" style="@style/SeatText" android:text="D3" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D4" style="@style/SeatText" android:text="D4" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D5" style="@style/SeatText" android:text="D5" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D6" style="@style/SeatText" android:text="D6" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D7" style="@style/SeatText" android:text="D7" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D8" style="@style/SeatText" android:text="D8" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D9" style="@style/SeatText" android:text="D9" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_D10" style="@style/SeatText" android:text="D10" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E1" style="@style/SeatText" android:text="E1" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E2" style="@style/SeatText" android:text="E2" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E3" style="@style/SeatText" android:text="E3" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E4" style="@style/SeatText" android:text="E4" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E5" style="@style/SeatText" android:text="E5" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E6" style="@style/SeatText" android:text="E6" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E7" style="@style/SeatText" android:text="E7" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E8" style="@style/SeatText" android:text="E8" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E9" style="@style/SeatText" android:text="E9" android:background="@drawable/unselected_background" />
+            <TextView android:id="@+id/seat_E10" style="@style/SeatText" android:text="E10" android:background="@drawable/unselected_background" />
+        </GridLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="16dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/unselected_background" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Available" android:textColor="@android:color/white" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="16dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <View android:layout_width="20dp" android:layout_height="20dp" android:background="@drawable/selected_background" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Selected" android:textColor="@android:color/white" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <View android:layout_width="20dp" android:layout_height="20dp" android:background="#444444" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Unavailable" android:textColor="#AAAAAA" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="#1C1C1C"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your Selection" android:textColor="@android:color/white" android:textSize="18sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" text="Seats:" android:textColor="@android:color/white" android:textSize="16sp" />
+                <TextView android:id="@+id/selected_seats_text"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="None" android:textColor="@android:color/white" android:textSize="16sp" android:textAlignment="textEnd" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+                <TextView android:id="@+id/total_label_text"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total:" android:textColor="@android:color/white" android:textSize="16sp" />
+                <TextView android:id="@+id/total_price_text"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Rs. 0.00" android:textColor="#FF5722" android:textSize="18sp" android:textStyle="bold" android:textAlignment="textEnd" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/proceed_to_payment_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/orange"
+            android:text="Proceed to Payment"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
